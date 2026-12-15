@@ -52,22 +52,29 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Decode upload keystore (if configured in repo secrets)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android-tv/upload.jks
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android-tv/upload.jks
+            echo "Decoded release upload keystore."
+          else
+            echo "ANDROID_KEYSTORE_BASE64 not set — building debug-signed release APK/AAB."
+          fi
 
       - name: Run unit tests, build APK & Google Play AAB
         working-directory: android-tv
         env:
-          ANDROID_KEYSTORE_PATH: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'upload.jks' || '' }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_VERSION_CODE: ${{ github.run_number }}
-          ANDROID_VERSION_NAME: ${{ github.event.inputs.version_name != '' && github.event.inputs.version_name || format('1.0.{0}', github.run_number) }}
+          INPUT_VERSION_NAME: ${{ inputs.version_name }}
         run: |
+          if [ -f upload.jks ]; then
+            export ANDROID_KEYSTORE_PATH="upload.jks"
+          fi
+          export ANDROID_VERSION_NAME="${INPUT_VERSION_NAME:-1.0.${GITHUB_RUN_NUMBER}}"
           chmod +x gradlew
           ./gradlew testDebugUnitTest assembleDebug assembleRelease bundleRelease --stacktrace
 
