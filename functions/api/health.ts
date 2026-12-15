@@ -5,7 +5,14 @@ import { ensureSchema, liveRowCount } from "./state";
 
 export const onRequestGet = async (context: any) => {
   const { env, data } = context;
-  const out: any = { ok: true, email: data?.email ?? null, db: "missing", rows: 0 };
+  const out: any = {
+    ok: true,
+    email: data?.email ?? null,
+    authMode: data?.authMode ?? "unknown",
+    serviceTokenPinned: Boolean(env?.CF_ACCESS_SERVICE_TOKEN_IDS),
+    db: "missing",
+    rows: 0,
+  };
   if (env?.DB) {
     try {
       await ensureSchema(env.DB);

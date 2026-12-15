@@ -285,7 +285,12 @@ datagen/         Python data pipeline (TMDB / Trakt / Letterboxd)
   refresh_slates.py         roll the daily slate window
   tmdb.py                   TMDB client + cache
 shared/          shared types
+android-tv/      native Android TV app (NVIDIA Shield Pro + LG OLED, see ANDROID_TV.md)
 ```
+
+## NVIDIA Shield Pro / Android TV app
+
+`android-tv/` is a native Kotlin + Jetpack Compose for TV app built for an **LG OLED + NVIDIA Shield Pro** setup. It authenticates privately via a Cloudflare Access Service Token (paired in 5 seconds via a phone QR code), launches native Android TV intents directly into **Stremio** (`com.stremio.one`) and **Plex** (`com.plexapp.android`, with LAN-first server discovery), and adds a **Shield Home Screen channel + Watch Next row**, an **OLED-safe drifting screensaver**, and **scheduled evening check-in prompts**. See [ANDROID_TV.md](ANDROID_TV.md) for APK installation and Google Play Internal Testing (`.aab`) setup.
 
 ## Why Criterion Channel watches must be logged by hand
 

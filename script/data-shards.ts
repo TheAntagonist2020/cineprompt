@@ -224,6 +224,30 @@ function buildLogFilms(data: any) {
   return { films };
 }
 
+/**
+ * Recent Letterboxd diary dates (YYYY-MM-DD, unique, newest first, up to 90 days)
+ * so native clients (like Cineprompt TV on NVIDIA Shield) calculate the exact same
+ * quiet-days count and streak as datagen/nudge.py without downloading the full
+ * pipeline-only letterboxd_profile blob.
+ */
+function buildDiaryDates(data: any): string[] {
+  const days = new Set<string>();
+  const add = (v: unknown) => {
+    if (typeof v !== "string") return;
+    const d = v.slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) days.add(d);
+  };
+  const diary = data.letterboxd_profile?.diary;
+  if (Array.isArray(diary) && diary.length > 0) {
+    for (const row of diary) {
+      if (Array.isArray(row)) add(row[0]);
+    }
+  } else {
+    for (const w of data.recent_watches ?? []) add(w?.last_watched);
+  }
+  return [...days].sort((a, b) => b.localeCompare(a)).slice(0, 90);
+}
+
 export async function generateShards(
   srcPath: string,
   outDir: string,
@@ -298,6 +322,7 @@ export async function generateShards(
   }
   core.directors_index = directorsIndex;
   core.poster_index = buildPosterIndex(data);
+  core.diary_dates = buildDiaryDates(data);
 
   const coreBody = json(core);
   await writeFile(path.join(outDir, "core.json"), coreBody);

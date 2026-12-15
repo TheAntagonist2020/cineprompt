@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cineprompt</string>
+    <string name="screensaver_label">Cineprompt Ambient</string>
+    <string name="channel_name">Cineprompt — Tonight</string>
+    <string name="channel_description">Your daily film pick, shortlist, and accountability prompt for Stremio and Plex.</string>
+    <string name="notif_channel_name">Evening Film Prompts</string>
+    <string name="notif_channel_desc">Daily check-in on your Shield when no film has been logged yet.</string>
+</resources>
