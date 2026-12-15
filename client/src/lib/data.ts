@@ -360,6 +360,8 @@ export interface AppData {
   shortlist?: QueueFilm[];
   /** watches that exist (Trakt scrobble, in-app Watched) but not in your Letterboxd diary */
   unlogged?: UnloggedWatch[];
+  /** recent unique Letterboxd diary dates (YYYY-MM-DD, newest first) for quiet-day & streak tracking */
+  diary_dates?: string[];
 }
 
 export interface UnloggedWatch {

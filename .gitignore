@@ -31,3 +31,13 @@ client/public/data/
 
 # in-app state pulled from D1 by the workflow (datagen/apply_state.py input)
 state.json
+
+# Android TV (android-tv/) build outputs & local/signing secrets
+android-tv/.gradle/
+android-tv/build/
+android-tv/app/build/
+android-tv/local.properties
+android-tv/**/*.keystore
+android-tv/**/*.jks
+android-tv/keystore.properties
+
